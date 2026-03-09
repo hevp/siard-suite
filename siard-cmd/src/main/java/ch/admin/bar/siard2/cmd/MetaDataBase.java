@@ -12,7 +12,9 @@ public abstract class MetaDataBase
   protected DatabaseMetaData _dmd = null;
   protected MetaData _md = null;
   protected int _iQueryTimeoutSeconds = 30;
+  protected int _iQueryResultLimit = 0;
   public void setQueryTimeout(int iQueryTimeoutSeconds) { _iQueryTimeoutSeconds = iQueryTimeoutSeconds; }
+  public void setQueryResultLimit(int iQueryResultLimit) { _iQueryResultLimit = iQueryResultLimit; }
   private boolean _bSupportsArrays = false;
   public boolean supportsArrays() { return _bSupportsArrays; }
   private boolean _bSupportsDistincts = false;

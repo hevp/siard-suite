@@ -57,6 +57,7 @@ public class SiardFromDb {
     private boolean _bViewsAsTables = false;
     private int _iLoginTimeoutSeconds = SiardConnection.iDEFAULT_LOGIN_TIMEOUT_SECONDS;
     private int _iQueryTimeoutSeconds = SiardConnection.iDEFAULT_QUERY_TIMEOUT_SECONDS;
+    private int _iQueryResultLimit = 0;
     private File _fileImportXml = null;
     private File _fileExternalLobFolder = null;
     private URI _uriExternalLobFolder = null;
@@ -113,6 +114,7 @@ public class SiardFromDb {
         }
         System.out.println("  <database user>      database user");
         System.out.println("  <database password>  database password");
+        System.out.println("  <limit>              query result number of records limit");
         System.out.println("  <siard file>         name of .siard file to be written");
         System.out.println("  <export xml>         name of meta data XML file to be exported");
     }
@@ -132,6 +134,8 @@ public class SiardFromDb {
         String sLoginTimeoutSeconds = args.getOption("l");
         /* query time out */
         String sQueryTimeoutSeconds = args.getOption("q");
+        /* query time out */
+        String sQueryResultLimit = args.getOption("ql");
         /* import XML */
         String sImportXml = args.getOption("i");
         /* export XML */
@@ -172,6 +176,14 @@ public class SiardFromDb {
                     _iQueryTimeoutSeconds = Integer.parseInt(sQueryTimeoutSeconds);
                 } catch (NumberFormatException nfe) {
                     System.out.println("Invalid query timeout: " + sQueryTimeoutSeconds + "!");
+                    _iReturn = iRETURN_ERROR;
+                }
+            }
+            if (sQueryResultLimit != null) {
+                try {
+                    _iQueryResultLimit = Integer.parseInt(sQueryResultLimit);
+                } catch (NumberFormatException nfe) {
+                    System.out.println("Invalid query result limit: " + sQueryResultLimit + "!");
                     _iReturn = iRETURN_ERROR;
                 }
             }
@@ -240,6 +252,8 @@ public class SiardFromDb {
                 sb.append("  Login timeout          : ").append(_iLoginTimeoutSeconds).append(" seconds\n");
             if (sQueryTimeoutSeconds != null)
                 sb.append("  Query timeout          : ").append(_iQueryTimeoutSeconds).append(" seconds\n");
+            if (sQueryResultLimit != null)
+                sb.append("  Query result limit     : ").append(_iQueryResultLimit).append(" records\n");
             if (_fileImportXml != null)
                 sb.append("  Import meta data XML   : ").append(_fileImportXml.getAbsolutePath()).append("\n");
             if (_uriExternalLobFolder != null)
