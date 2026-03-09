@@ -87,19 +87,19 @@ public class TestDb2Database
     _listCdSimple.add(new ColumnDefinition("CVARGRAPHIC_127","VARGRAPHIC(127)",TestUtils.getNString(92)));
     // _listCd.add(new ColumnDefinition("CLONGVARGRAPHIC_2000","LONG VARGRAPHIC(2000)",TestUtils.getNString(1024)));
     _listCdSimple.add(new ColumnDefinition("CDBCLOB_1M","DBCLOB",TestUtils.getNString(1000000)));
-    _listCdSimple.add(new ColumnDefinition("CCHARACTER_BIT","CHARACTER FOR BIT DATA",new Byte((byte)27)));
+    _listCdSimple.add(new ColumnDefinition("CCHARACTER_BIT","CHARACTER FOR BIT DATA", Byte.valueOf((byte)27)));
     _listCdSimple.add(new ColumnDefinition("CBINARY_5","BINARY(5)",new byte[] {1,-2,3,-4} ));
     _listCdSimple.add(new ColumnDefinition("CVARBINARY_255","VARBINARY(255)",TestUtils.getBytes(196) ));
     // _listCd.add(new ColumnDefinition("CLONGVARCHARFORBITDATA_4000","LONG VARCHAR(4000) FOR BIT DATA",TestUtils.getBytes(1024) ));
     _listCdSimple.add(new ColumnDefinition("CBLOB_2M","BLOB(2097152)",TestUtils.getBytes(2000000)));
-    _listCdSimple.add(new ColumnDefinition("CSMALLINT","SMALLINT",new Short((short)-32000)));
-    _listCdSimple.add(new ColumnDefinition("CINTEGER","INTEGER",new Integer(1234567890)));
-    _listCdSimple.add(new ColumnDefinition("CBIGINT","BIGINT",new Long(-123456789012345678l)));
+    _listCdSimple.add(new ColumnDefinition("CSMALLINT","SMALLINT", Short.valueOf((short)-32000)));
+    _listCdSimple.add(new ColumnDefinition("CINTEGER","INTEGER", Integer.valueOf(1234567890)));
+    _listCdSimple.add(new ColumnDefinition("CBIGINT","BIGINT", Long.valueOf(-123456789012345678l)));
     _listCdSimple.add(new ColumnDefinition("CDECIMAL_10_5","DECIMAL(10,5)",new BigDecimal(BigInteger.valueOf(3141592653l),5)));
     _listCdSimple.add(new ColumnDefinition("CNUMERIC_31","NUMERIC(31)",BigInteger.valueOf(1234567890123456789l)));
-    _listCdSimple.add(new ColumnDefinition("CDECFLOAT","DECFLOAT",new Double(Math.E*1000*1000*1000*1000*1000*1000*1000*1000*1000*1000)));
-    _listCdSimple.add(new ColumnDefinition("CREAL","REAL",new Float(Math.PI)));
-    _listCdSimple.add(new ColumnDefinition("CDOUBLE","DOUBLE",new Double(Math.E)));
+    _listCdSimple.add(new ColumnDefinition("CDECFLOAT","DECFLOAT", Double.valueOf(Math.E*1000*1000*1000*1000*1000*1000*1000*1000*1000*1000)));
+    _listCdSimple.add(new ColumnDefinition("CREAL","REAL", Float.valueOf((float)Math.PI)));
+    _listCdSimple.add(new ColumnDefinition("CDOUBLE","DOUBLE", Double.valueOf(Math.E)));
     _listCdSimple.add(new ColumnDefinition("CDATE","DATE",new Date(2016-1900,11,07)));
     _listCdSimple.add(new ColumnDefinition("CTIME","TIME",new Time(13,45,28)));
     _listCdSimple.add(new ColumnDefinition("CTIMESTAMP","TIMESTAMP(9)",new Timestamp(2016-1900,11,07,13,45,28,123456789)));
@@ -111,7 +111,7 @@ public class TestDb2Database
   public static List<TestColumnDefinition> _listAdStruct = new ArrayList<TestColumnDefinition>();
   static
   {
-    _listAdStruct.add(new ColumnDefinition("AINTEGER","INTEGER",new Integer(987654321)));
+    _listAdStruct.add(new ColumnDefinition("AINTEGER","INTEGER", Integer.valueOf(987654321)));
     _listAdStruct.add(new ColumnDefinition("ACHAR_5","CHAR(5)","abcd"));
     // N.B.: XML is not allowed as an attribute in DB/2!
     // _listStruct.add(new ColumnDefinition("AXML","XML","<b>some XML attribute</b>"));
@@ -122,7 +122,7 @@ public class TestDb2Database
   public static List<TestColumnDefinition> _listCdComplex = new ArrayList<TestColumnDefinition>();
   static
   {
-    _listCdComplex.add(new ColumnDefinition("CID","INTEGER",new Integer(987654321)));
+    _listCdComplex.add(new ColumnDefinition("CID","INTEGER", Integer.valueOf(987654321)));
     _listCdComplex.add(new ColumnDefinition("CDISTINCT",getQualifiedDistinctType().format(),"NIÑO"));
     _listCdComplex.add(new ColumnDefinition("CSTRUCT",getQualifiedStructType().format(),_listAdStruct));
   }
